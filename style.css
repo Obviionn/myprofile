@@ -1,0 +1,135 @@
+/* 1. KOREKSI PENYESUAIAN WARNA BACKGROUND & CARD */
+:root {
+  --bg-color: #EBF1F5;        /* Background dibuat sedikit lebih abu-biru lembut */
+  --card-bg: #FFFFFF;         /* Kartu Putih Bersih */
+  --card-border: #CBD5E1;     /* Border abu-biru tipis yang jelas */
+  --btn-bg: #0E79B2;         /* Ocean Blue */
+  --btn-text: #FBFEF9;       
+  --btn-hover-bg: #191923;   
+  --btn-hover-text: #FBFEF9; 
+  --text-main: #191923;       
+  --text-muted: #0E79B2;      
+  --avatar-border: #191923;   
+}
+
+/* 2. Reset Bawaan & Font Global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 3. Body Layout */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  transition: background-color 0.3s ease;
+}
+
+/* 4. Container Card (Light Shadow) */
+.container {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 28px;
+  /* Shadow dibuat bertingkat biar kelihatan melayang halus */
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 
+              0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  text-align: center;
+}
+
+/* 5. Header / Profile */
+.profile-header {
+  margin-bottom: 32px;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--avatar-border);
+  padding: 3px;
+  background-color: var(--bg-color);
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.05);
+}
+
+.profile-header h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.tagline {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* 6. Section Links */
+.links-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.link-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-decoration: none;
+  padding: 14px 20px;
+  border-radius: 50px;
+  background-color: var(--btn-bg);
+  border: 1px solid var(--btn-bg);
+  color: var(--btn-text);
+  font-weight: 500;
+  font-size: 0.92rem;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link-box .icon {
+  position: absolute;
+  left: 20px;
+  font-size: 1.25rem;
+  color: var(--btn-text);
+  transition: all 0.25s ease;
+}
+
+/* Hover Effect Opsi B: Berubah ke Hitam Slate (#191923) */
+.link-box:hover {
+  background-color: var(--btn-hover-bg);
+  border-color: var(--btn-hover-bg);
+  color: var(--btn-hover-text);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(25, 25, 35, 0.2);
+}
+
+.link-box:hover .icon {
+  color: var(--btn-hover-text);
+  transform: scale(1.15);
+}
+
+/* 7. Footer */
+.footer-text {
+  font-size: 0.75rem;
+  color: var(--text-main);
+  opacity: 0.6;
+  font-weight: 400;
+}
